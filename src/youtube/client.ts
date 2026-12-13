@@ -45,17 +45,40 @@ export async function runOAuthFlow(): Promise<void> {
   const c = oauthClient();
   const url = c.generateAuthUrl({ access_type: "offline", prompt: "consent", scope: SCOPES });
   log.info("Open this URL in your browser and sign in with the OrbitDesk channel's Google account:\n\n" + url + "\n");
+  log.info("After you allow access, your browser goes to a 127.0.0.1 address.");
+  log.info("On your own computer this finishes by itself. In Cloud Shell (or on a remote machine) that page");
+  log.info("will NOT load: copy the whole address from the browser's address bar, paste it here and press Enter.\n");
   const code = await new Promise<string>((resolve, reject) => {
+    let done = false;
+    const finish = (c: string | null, err?: string | null) => {
+      if (done) return;
+      done = true;
+      server.close();
+      process.stdin.pause();
+      c ? resolve(c) : reject(new Error(`OAuth error: ${err ?? "no code"}`));
+    };
     const server = http.createServer((req, res) => {
       const u = new URL(req.url ?? "/", REDIRECT);
       if (u.pathname !== "/oauth2callback") { res.writeHead(404).end(); return; }
       const c = u.searchParams.get("code"); const err = u.searchParams.get("error");
       res.writeHead(200, { "content-type": "text/plain" }).end(c ? "Signed in. You can close this tab." : `Error: ${err}`);
-      server.close();
-      c ? resolve(c) : reject(new Error(`OAuth error: ${err}`));
+      finish(c, err);
     });
+    server.on("error", () => { /* port busy: pasting the address still works */ });
     server.listen(PORT, "127.0.0.1");
-    setTimeout(() => { server.close(); reject(new Error("Timed out waiting for sign-in (5 min)")); }, 300_000).unref();
+    // Paste fallback: accepts the full redirected address (or just the code).
+    process.stdin.setEncoding("utf8");
+    process.stdin.on("data", (line: string) => {
+      const text = line.trim();
+      if (!text) return;
+      try {
+        const u = new URL(text);
+        finish(u.searchParams.get("code"), u.searchParams.get("error"));
+      } catch {
+        finish(text);
+      }
+    });
+    setTimeout(() => finish(null, "timed out waiting for sign-in (10 min)"), 600_000).unref();
   });
   const { tokens } = await c.getToken(code);
   if (!tokens.refresh_token) throw new Error("Google returned no refresh token. Remove the app's access at myaccount.google.com/permissions and retry.");

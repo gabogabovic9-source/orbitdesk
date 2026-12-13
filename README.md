@@ -20,7 +20,7 @@ research -> plan -> script -> voice -> transcribe -> render -> REVIEW (you) -> p
 Needs: Node.js 22.13+, Python 3.10+, ffmpeg is not required (Remotion brings its own).
 
 ```bash
-git clone https://github.com/gabogabovic9-source/orbitdesk.git
+git clone -b claude/shorts-pipeline https://github.com/gabogabovic9-source/orbitdesk.git
 ```
 
 ```bash
@@ -67,6 +67,15 @@ Audit and Quota Extension" form). Check the status of the "audit" you started in
 | `anthropic` | ~$0.04/script | `ANTHROPIC_API_KEY` in `.env` and a budget above 0. Uses Claude Opus 5.5 at low effort, with server-side refusal fallback. |
 
 ChatGPT Plus / Claude Pro subscriptions do **not** include API access, which is why `manual` mode exists.
+
+### Running in Google Cloud Shell
+Cloud Shell works and has Git, Node and Python already installed. Differences:
+- **Sign-in:** after you allow access, the browser opens a `127.0.0.1` page that does not load. Copy that whole
+  address from the address bar, paste it into the terminal where `npm run auth` is waiting, and press Enter.
+- **Review page:** run `npm run review`, then click **Web Preview** (the eye-in-a-box icon at the top of Cloud Shell) →
+  **Change port** → `4321`.
+- **Watching a video:** download it in the Cloud Shell editor (right-click the file → Download) or use the review page.
+- Cloud Shell's home folder is 5 GB and persists; the machine itself restarts after inactivity, so rerun commands with `cd ~/orbitdesk` first.
 
 ## 2. Commands
 

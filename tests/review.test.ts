@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 
 process.env.PIPELINE_DB = ":memory:";
 const { createBatch, getVideo, insertVideo, updateVideo } = await import("../src/core/db.js");
-const { applyReview } = await import("../src/review/server.js");
+const { applyReview, originAllowed } = await import("../src/review/server.js");
 const { publishBlockReason } = await import("../src/core/schedule.js");
 
 const now = new Date("2026-12-14T10:00:00Z"); // 11:00 in Bratislava
@@ -61,5 +61,16 @@ describe("review gate", () => {
 
   it("validates title length", () => {
     expect(applyReview("a", { action: "save", title: "x".repeat(99) }, now).ok).toBe(false);
+  });
+});
+
+describe("review page origin check", () => {
+  it("allows local and Cloud Shell Web Preview, blocks other sites", () => {
+    expect(originAllowed(undefined, 4321)).toBe(true);
+    expect(originAllowed("http://127.0.0.1:4321", 4321)).toBe(true);
+    expect(originAllowed("https://4321-cs-123456-default.cs-europe-west1-iuzs.cloudshell.dev", 4321)).toBe(true);
+    expect(originAllowed("https://evil.example.com", 4321)).toBe(false);
+    expect(originAllowed("https://4321-x.cloudshell.dev.evil.com", 4321)).toBe(false);
+    expect(originAllowed("http://4321-x.cloudshell.dev", 4321)).toBe(false);
   });
 });

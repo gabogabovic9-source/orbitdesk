@@ -85,6 +85,18 @@ export function applyReview(id: string, body: Record<string, unknown>, now = new
   return { ok: true };
 }
 
+/** Local addresses, plus Google Cloud Shell's Web Preview (https://<port>-....cloudshell.dev). */
+export function originAllowed(origin: string | undefined, port: number): boolean {
+  if (!origin) return true;
+  if (origin === `http://127.0.0.1:${port}` || origin === `http://localhost:${port}`) return true;
+  try {
+    const u = new URL(origin);
+    return u.protocol === "https:" && u.hostname.startsWith(`${port}-`) && u.hostname.endsWith(".cloudshell.dev");
+  } catch {
+    return false;
+  }
+}
+
 export function startReviewServer(port = Number(process.env.REVIEW_PORT ?? 4321)): http.Server {
   const tz = loadPipeline().schedule.timezone;
   suggestSlots();
@@ -113,8 +125,7 @@ export function startReviewServer(port = Number(process.env.REVIEW_PORT ?? 4321)
         }
       } else if (req.method === "POST" && url.pathname.startsWith("/api/items/")) {
         // Blocks other websites from posting to the local server (CSRF).
-        const origin = req.headers.origin;
-        if (origin && origin !== `http://127.0.0.1:${port}` && origin !== `http://localhost:${port}`) { res.writeHead(403).end(); return; }
+        if (!originAllowed(req.headers.origin, port)) { res.writeHead(403).end(); return; }
         if (!String(req.headers["content-type"]).startsWith("application/json")) { res.writeHead(415).end(); return; }
         let raw = "";
         for await (const chunk of req) raw += chunk;
