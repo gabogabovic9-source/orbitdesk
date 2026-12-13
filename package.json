@@ -1,0 +1,54 @@
+{
+  "name": "orbitdesk-shorts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated, review-gated YouTube Shorts pipeline for OrbitDesk",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "auth": "tsx src/cli/index.ts auth",
+    "research": "tsx src/cli/index.ts research",
+    "plan": "tsx src/cli/index.ts plan",
+    "script": "tsx src/cli/index.ts script",
+    "voice": "tsx src/cli/index.ts voice",
+    "transcribe": "tsx src/cli/index.ts transcribe",
+    "render": "tsx src/cli/index.ts render",
+    "review": "tsx src/cli/index.ts review",
+    "publish": "tsx src/cli/index.ts publish",
+    "feedback": "tsx src/cli/index.ts feedback",
+    "report": "tsx src/cli/index.ts report",
+    "cost": "tsx src/cli/index.ts cost",
+    "pipeline": "tsx src/cli/index.ts pipeline",
+    "status": "tsx src/cli/index.ts status",
+    "studio": "remotion studio remotion/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@googleapis/youtube": "^42.0.0",
+    "@googleapis/youtubeanalytics": "^11.0.1",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "@remotion/three": "^4.0.549",
+    "dotenv": "^18.0.10",
+    "google-auth-library": "^11.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

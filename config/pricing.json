@@ -1,0 +1,13 @@
+{
+  "_note": "USD. Estimates only - check provider pricing pages. Free tiers are 0.",
+  "llm": {
+    "manual": { "perScript": 0 },
+    "gemini": { "perScript": 0, "_note": "free tier (rate-limited); set >0 if you enable billing" },
+    "anthropic": { "perScript": 0.04, "_note": "claude-opus-5-5 at effort low, ~3k in / ~1.5k out incl. thinking ($4/$20 per MTok)" }
+  },
+  "tts": { "kokoro": { "perMinute": 0 }, "own": { "perMinute": 0 } },
+  "whisper": { "local": { "perMinute": 0 } },
+  "render": { "local": { "perVideo": 0 } },
+  "visuals": { "nasa": { "perVideo": 0 }, "kinetic": { "perVideo": 0 }, "pexels": { "perVideo": 0 } },
+  "youtube": { "perCall": 0 }
+}

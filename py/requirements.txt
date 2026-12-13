@@ -1,0 +1,5 @@
+kokoro-onnx==0.6.1
+soundfile>=0.12
+faster-whisper==1.2.1
+# av 16+ removed an argument faster-whisper 1.2.1 uses
+av>=11,<16

@@ -1,0 +1,22 @@
+{
+  "formats": [
+    { "id": "mind_blowing_fact", "label": "One surprising fact, explained" },
+    { "id": "scale_comparison", "label": "Scale comparison (how big / far / fast)" },
+    { "id": "myth_vs_fact", "label": "Common myth vs the real science" },
+    { "id": "what_if", "label": "What if ...? thought experiment" },
+    { "id": "image_explained", "label": "One real NASA image, explained" }
+  ],
+  "hookTypes": [
+    { "id": "question", "example": "Why is space completely silent?" },
+    { "id": "shock_stat", "example": "This star is 1,700 times wider than the Sun." },
+    { "id": "contrarian", "example": "The Sun is not yellow." }
+  ],
+  "lengthBuckets": [
+    { "id": "short", "minSeconds": 15, "maxSeconds": 25 },
+    { "id": "medium", "minSeconds": 30, "maxSeconds": 45 },
+    { "id": "long", "minSeconds": 50, "maxSeconds": 75 }
+  ],
+  "ctas": ["Follow for one space fact a day.", "Comment the fact that blew your mind.", "Save this for your next space debate."],
+  "visualStyles": ["nasa_photo_kenburns", "kinetic_text", "orbit_3d"],
+  "pacing": ["calm", "fast"]
+}

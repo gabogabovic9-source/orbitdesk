@@ -1,0 +1,46 @@
+{
+  "channel": {
+    "name": "OrbitDesk",
+    "niche": "space and astronomy: mind-blowing facts, scale, missions and launches, explained simply",
+    "language": "en",
+    "audience": "curious English-speaking viewers aged 16-40, mainly US/UK"
+  },
+  "schedule": {
+    "timezone": "Europe/Bratislava",
+    "slots": ["15:00", "21:00"],
+    "maxPublishesPerDay": 2,
+    "minLeadMinutes": 60
+  },
+  "youtube": {
+    "dailyQuotaUnits": 10000,
+    "uploadQuotaCost": 1600,
+    "reserveQuotaUnits": 400,
+    "categoryId": "28",
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true,
+    "defaultLanguage": "en",
+    "trending": { "regions": ["US", "GB"], "categoryIds": ["28", "27"], "maxDurationSeconds": 180 }
+  },
+  "batches": {
+    "firstBatchSize": 15,
+    "matureAfterDays": 7,
+    "variantBatchSize": 50,
+    "exploreShare": 0.2,
+    "similarityThreshold": 0.55
+  },
+  "script": {
+    "hookMaxSeconds": 2.0,
+    "hookToleranceSeconds": 0.3,
+    "wordsPerSecond": 2.8,
+    "maxSeconds": 179,
+    "titleMaxChars": 100
+  },
+  "llm": {
+    "provider": "gemini",
+    "gemini": { "model": "gemini-2.5-flash" },
+    "anthropic": { "model": "claude-opus-5-5", "effort": "low" }
+  },
+  "tts": { "engine": "kokoro", "voice": "am_michael", "speed": 1.0 },
+  "whisper": { "model": "base.en" },
+  "visuals": { "sources": ["nasa", "kinetic"], "pexels": false }
+}

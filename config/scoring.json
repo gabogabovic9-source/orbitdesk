@@ -1,0 +1,10 @@
+{
+  "windowDays": 7,
+  "weights": {
+    "views": 0.25,
+    "averageViewPercentage": 0.35,
+    "estimatedMinutesWatched": 0.15,
+    "likeRate": 0.15,
+    "subscriberRate": 0.10
+  }
+}
